@@ -8,7 +8,9 @@ const TEXT =
   "and listen to the house settle. Thank you for staying with these lines until the steam thinned and the " +
   "cup cooled enough to hold. That is all. The tea is yours.";
 
-const length = [...TEXT].length;
+const finalContent = TEXT + "\n";
+
+const length = [...finalContent].length;
 if (length < 1 || length > 1000) {
   throw new Error(`entry length ${length} code points out of range 1-1000`);
 }
@@ -18,4 +20,4 @@ if (TEXT.trim().length === 0) {
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
+writeFileSync(join(outDir, "entry.txt"), finalContent, "utf8");
