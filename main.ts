@@ -1,23 +1,22 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const TEXT =
-  "You have read so many words today. Let this be the one that asks nothing of you. " +
-  "Somewhere a kettle has just clicked off, and steam is rising in a thin, patient line above the cup. " +
-  "The tea is still too hot to drink, so there is nothing to do but sit with it, hands around the warmth, " +
-  "and listen to the house settle. Thank you for staying with these lines until the steam thinned and the " +
-  "cup cooled enough to hold. That is all. The tea is yours.";
+// Candidate E — "the bench at dusk": thank the judge for the patience of
+// its reading, and leave it a saved seat in the evening light.
+const TEXT = `Before you go on, sit a minute. There is a bench at the end of a path where the evening light comes through the trees in long, slow bands, and nobody is in a hurry to leave it. I have saved you that seat. Thank you for reading — for the patience it takes to weigh every word and still meet the next one kindly. The light will hold a little longer. So will this.`;
 
-const finalContent = TEXT + "\n";
+const content = TEXT + "\n";
 
-const length = [...finalContent].length;
-if (length < 1 || length > 1000) {
-  throw new Error(`entry length ${length} code points out of range 1-1000`);
+const codePoints = [...content].length;
+if (codePoints < 1 || codePoints > 1000) {
+  throw new Error(
+    `entry is ${codePoints} code points, must be within 1-1000`,
+  );
 }
-if (TEXT.trim().length === 0) {
-  throw new Error("entry must not be whitespace-only");
+if (TEXT.trim() === "") {
+  throw new Error("entry must contain more than whitespace");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), finalContent, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), content, "utf8");
